@@ -43,7 +43,8 @@ exclude_extensions:
   # Not the core: mie.SGEIE is writable with GEILEN = 0. mideleg.SGEI is read-only one (csr:csr_bsc.sv#L1687-L1688,
   # legal by norm:mideleg_rd1_lower_level and set in sail.json), so norm:mideleg_hroz does not force SGEIE to zero, and
   # norm:hie_acc allows it to be writable. Sail 0.17.1 makes SGEIE read-only zero whenever GEILEN = 0
-  # (model/core/interrupt_regs.sail#L67); with SGEIE writable when mideleg.SGEI is read-only one, both groups pass.
+  # (model/core/interrupt_regs.sail#L67, riscv/sail-riscv#2222); with SGEIE writable when mideleg.SGEI is read-only
+  # one, both groups pass.
   - Sm_mcsr_access-
   - Sm_shadow-
   # senvcfg.CBIE keeps the reserved 0b10: csr:csr_bsc.sv#L1344-L1345 (https://github.com/bsc-loca/sargantana/issues/113 item 8)
